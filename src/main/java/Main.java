@@ -1,5 +1,7 @@
 import zero.ui.Label;
+import javafx.geometry.Pos;
 import javafx.scene.image.Image;
+import javafx.scene.layout.HBox;
 import zero.App;
 import zero.ui.Button;
 import zero.ui.Column;
@@ -7,6 +9,8 @@ import zero.GameApp;
 import zero.ImageRegion;
 import javafx.scene.paint.Color;
 import zero.Music;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
 
 public class Main extends GameApp {
     Image coverArt;
@@ -14,7 +18,7 @@ public class Main extends GameApp {
 
     @Override
     public void settings() {
-        size(800, 500);
+        size(1280, 720);
         title("Grand thug Auto VI");
     }
 
@@ -30,16 +34,16 @@ public class Main extends GameApp {
         coverArt = loadImage("/Screenshot 2026-12-10 134848.png");
         playButton.onClick(() -> introMusic.pause());
 
+        HBox bottom = new HBox(column.fxNode());
+        bottom.setAlignment(Pos.CENTER);
+        layout().setBottom(bottom);
 
-        controls(column);
+        // controls(column);
     }
     @Override
     public void draw() {
-        background(Color.WHITE);
-        image(coverArt, 50, 50, width(), height());
-
-
-        circle(100, 80, 40);
+        background(Color.BLACK);
+        image(coverArt, 0, 0, width(), height());
     }
 
 
