@@ -13,27 +13,30 @@ import javafx.scene.layout.HBox;
 import javafx.geometry.Pos;
 import zero.Key
 
+
 public class player {
+
+
+    private PlayerInput input
     public int health;
     double x;
     double y;
     double speed = 200
 
-    public player(int health, double startX, double startY){
+    public player(GameApp game, double startX, double startY){
         x = startX
         y = startY
+        input = new PlayerInput(game)
         this.health = health;
     }
 
     public void move(double seconds){
-        if(game.keyDown(Key.D)) y+= speed;
-        if(game.keyDown(Key.A)) y-= speed;
-        if(game.keyDown(Key.W)) x+= speed;
-        if(game.keyDown(Key.S)) x-= speed;
+        x+=input.horizontal() * speed * seconds;
+        y+=input.horizontal() * speed * seconds;
     }
 
     @Override public void update(double seconds) {
-        // Update your objects here.
+        
     }
 
     @Override public void draw() {
