@@ -6,9 +6,11 @@ import zero.ui.Column;
 import zero.GameApp;
 import zero.ImageRegion;
 import javafx.scene.paint.Color;
+import zero.Music;
 
 public class Main extends GameApp {
     Image coverArt;
+    Music introMusic;
 
     @Override
     public void settings() {
@@ -18,11 +20,16 @@ public class Main extends GameApp {
 
     public void setup() {
 
-        Label greeting = new Label("Hello, world!");
+        Label greeting = new Label("Play Now");
         Button playButton = new Button("Play");
         Column column = new Column(greeting, playButton);
+        introMusic = loadMusic("/gta_iv_theme.mp3");
+        introMusic.loop();
+        introMusic.play();
 
-        coverArt = loadImage("/Screenshot 2026-12-09 142955.png");
+        coverArt = loadImage("/Screenshot 2026-12-10 134848.png");
+        playButton.onClick(() -> introMusic.pause());
+
 
         controls(column);
     }
