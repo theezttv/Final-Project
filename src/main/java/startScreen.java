@@ -13,7 +13,10 @@ import javafx.scene.layout.HBox;
 import javafx.geometry.Pos;
 
 public class startScreen {
-    public void startUp() {
+
+    sigma();
+
+    public void sigma() {
 
         Label greeting = new Label("Jump into the action");
         Button playButton = new Button("Play");

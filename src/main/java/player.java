@@ -17,15 +17,15 @@ import zero.Key
 public class player {
 
 
-    private PlayerInput input
+    private PlayerInput input;
     public int health;
     double x;
     double y;
     double speed = 200
 
     public player(GameApp game, double startX, double startY){
-        x = startX
-        y = startY
+        x = startX;
+        y = startY;
         input = new PlayerInput(game)
         this.health = health;
     }
